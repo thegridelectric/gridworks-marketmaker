@@ -56,13 +56,15 @@ has the systemd unit and the shell aliases a box login uses.
 `Dockerfile` builds the maker as a container: the locked environment and
 the `gwmm` entry point, nothing about where it runs. CI builds it for
 amd64 and arm64 on every push and pull request and, on `main`, pushes it
-to `ghcr.io/thegridelectric/marketmaker:<short-sha>` and `:latest`. A run
-mounts the g.node.gt file and sets `GWMM_G_NODE_PATH` to it; the other
+to `ghcr.io/thegridelectric/gwmm` tagged `<YYYYMMDD>__<short sha>`
+(`20261126__93933ef`, the commit's UTC date and its first seven hex) and
+`latest`. Pin the dated tag; the full commit sha is inside the image as
+the label `org.opencontainers.image.revision`. A run mounts the g.node.gt file and sets `GWMM_G_NODE_PATH` to it; the other
 settings are the same `GWMM_*` variables as `template.env`.
 
 ```
 podman run --rm --env-file .env \
     -v ./g.node.gt.json:/mm/g.node.gt.json:ro,z \
     -e GWMM_G_NODE_PATH=/mm/g.node.gt.json \
-    ghcr.io/thegridelectric/marketmaker:latest
+    ghcr.io/thegridelectric/gwmm:20261126__93933ef
 ```

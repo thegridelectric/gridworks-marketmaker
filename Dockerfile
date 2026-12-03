@@ -5,10 +5,13 @@
 # about where it runs. Identity (the g.node.gt file) and settings (GWMM_*)
 # come from the run: mount the file and set GWMM_G_NODE_PATH to it.
 #
-#     podman build -t marketmaker .
+# CI publishes it as ghcr.io/thegridelectric/gwmm:<YYYYMMDD>__<short sha>
+# (image.yml); a local build takes the same tag with a __dirty suffix.
+#
+#     podman build -t gwmm:<YYYYMMDD>__<short sha>__dirty .
 #     podman run --rm --env-file .env \
 #         -v ./g.node.gt.json:/mm/g.node.gt.json:ro,z \
-#         -e GWMM_G_NODE_PATH=/mm/g.node.gt.json marketmaker
+#         -e GWMM_G_NODE_PATH=/mm/g.node.gt.json gwmm:<tag>
 
 FROM docker.io/library/python:3.12-slim-bookworm AS build
 COPY --from=ghcr.io/astral-sh/uv:0.12.23 /uv /usr/local/bin/uv
