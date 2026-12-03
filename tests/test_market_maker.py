@@ -26,7 +26,11 @@ from gwmm.sema.enums import PriceComponentName
 from gwmm.sema.types import LatestPrice
 from gwmm.tariff import TARIFF_ALIAS
 
-DEV_IDENTITY = Path(__file__).resolve().parents[1] / "scripts" / "dev-g.node.gt.json"
+DEV_IDENTITY = (
+    Path(__file__).resolve().parents[1]
+    / "dev-universe"
+    / "d1.isone.me.versant.keene-g.node.gt-006.json"
+)
 
 
 def test_market_slot_name_is_well_formed() -> None:
