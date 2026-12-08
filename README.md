@@ -55,12 +55,13 @@ has the systemd unit and the shell aliases a box login uses.
 
 `Dockerfile` builds the maker as a container: the locked environment, the
 `gwmm` entry point and the dev-universe identity, nothing about where it
-runs. CI builds it for
-amd64 and arm64 on every push and pull request and, on `main`, pushes it
-to `ghcr.io/thegridelectric/gwmm` tagged `<YYYYMMDD>__<short sha>`
-(`20261126__93933ef`, the commit's UTC date and its first seven hex) and
-`latest`. Pin the dated tag; the full commit sha is inside the image as
-the label `org.opencontainers.image.revision`. The dev-universe identity is
+runs. Every push builds it for amd64 and arm64, each platform on its own
+runner, and pushes it to `ghcr.io/thegridelectric/gwmm` tagged
+`<YYYYMMDD>__<short sha>` (`20261126__93933ef`, the commit's UTC date
+and its first seven hex); a push to `main` also moves `latest`. A
+branch's image is what an experiment pins before the branch merges. Pin
+the dated tag; the full commit sha is inside the image as the label
+`org.opencontainers.image.revision`. The dev-universe identity is
 inside the image at `/mm/g.node.gt.json`, which `GWMM_G_NODE_PATH` already
 names, so a `d1` run sets nothing for identity; another universe mounts
 its own g.node.gt file and points `GWMM_G_NODE_PATH` at it. The other
