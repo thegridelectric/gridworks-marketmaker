@@ -48,7 +48,10 @@ uv run gwmm rabbit       # run the maker
 The broker test needs `GWMM_TEST_RABBIT_URL` (the dev broker's `d1__1`
 vhost) and self-skips without it. `scripts/regen_sema_snapshot.sh`
 regenerates the vendored Sema snapshot under `src/gwmm/sema` from a
-sibling `../sema` checkout; never edit the snapshot by hand. `service/`
+sibling `../sema` checkout; never edit the snapshot by hand. The seed has
+no `staging` block, so the snapshot is published-only; `check_staging.py`
+in the snapshot fails `./ci.sh` on any staging word and on a seed that
+changed since the build. `service/`
 has the systemd unit and the shell aliases a box login uses.
 
 ## The image
