@@ -1,16 +1,33 @@
 metadata:
   generated_from: indexes/public_registry.yaml
-  generated_at: '2026-12-08T02:00:43Z'
+  generated_at: '2026-12-09T22:45:25Z'
   note: Transitive closure of initial_targets
 initial_targets:
 - latest.price:001
 - glitch:000
+- residential.tou.tariff:000
 worklist:
   formats:
+    hh.mm:
+      path: definitions/formats/hh.mm.yaml
+    https.url:
+      path: definitions/formats/https.url.yaml
+    iana.timezone.str:
+      path: definitions/formats/iana.timezone.str.yaml
+    iso.date:
+      path: definitions/formats/iso.date.yaml
     left.right.dot:
       path: definitions/formats/left.right.dot.yaml
     market.slot.name:
       path: definitions/formats/market.slot.name.yaml
+    month.day:
+      path: definitions/formats/month.day.yaml
+    month.number:
+      path: definitions/formats/month.number.yaml
+    month.weekday.ordinal:
+      path: definitions/formats/month.weekday.ordinal.yaml
+    positive.float:
+      path: definitions/formats/positive.float.yaml
     spaceheat.name:
       path: definitions/formats/spaceheat.name.yaml
     utc.milliseconds:
@@ -18,6 +35,15 @@ worklist:
     uuid4.str:
       path: definitions/formats/uuid4.str.yaml
   enums:
+    day.of.week:
+      '000':
+        path: definitions/enums/day.of.week/000.yaml
+    electric.utility:
+      '000':
+        path: definitions/enums/electric.utility/000.yaml
+    holiday.observance:
+      '000':
+        path: definitions/enums/holiday.observance/000.yaml
     log.level:
       '000':
         path: definitions/enums/log.level/000.yaml
@@ -27,13 +53,34 @@ worklist:
     price.component.name:
       '000':
         path: definitions/enums/price.component.name/000.yaml
+    tou.period:
+      '000':
+        path: definitions/enums/tou.period/000.yaml
   types:
     glitch:
       '000':
         path: definitions/types/glitch/000.yaml
+    gregorian.holiday:
+      '000':
+        path: definitions/types/gregorian.holiday/000.yaml
+    gw.tou.window:
+      '000':
+        path: definitions/types/gw.tou.window/000.yaml
     latest.price:
       '001':
         path: definitions/types/latest.price/001.yaml
     price.component:
       '000':
         path: definitions/types/price.component/000.yaml
+    residential.tou.tariff:
+      '000':
+        path: definitions/types/residential.tou.tariff/000.yaml
+    tou.delivery.price:
+      '000':
+        path: definitions/types/tou.delivery.price/000.yaml
+    tou.period.schedule:
+      '000':
+        path: definitions/types/tou.period.schedule/000.yaml
+    tou.season:
+      '000':
+        path: definitions/types/tou.season/000.yaml
