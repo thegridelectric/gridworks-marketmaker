@@ -12,6 +12,24 @@ types:
       - utc.milliseconds
       types: []
       versionless_types: []
+  gregorian.holiday:
+    '000':
+      enums:
+      - day.of.week:000
+      formats:
+      - month.day
+      - month.number
+      - month.weekday.ordinal
+      types: []
+      versionless_types: []
+  gw.tou.window:
+    '000':
+      enums:
+      - day.of.week:000
+      formats:
+      - hh.mm
+      types: []
+      versionless_types: []
   latest.price:
     '001':
       enums:
@@ -30,6 +48,55 @@ types:
       enums:
       - price.component.name:000
       formats: []
+      types: []
+      versionless_types: []
+  residential.tou.tariff:
+    '000':
+      enums:
+      - day.of.week:000
+      - electric.utility:000
+      - holiday.observance:000
+      - tou.period:000
+      formats:
+      - hh.mm
+      - https.url
+      - iana.timezone.str
+      - iso.date
+      - left.right.dot
+      - month.day
+      - month.number
+      - month.weekday.ordinal
+      - positive.float
+      types:
+      - gregorian.holiday:000
+      - gw.tou.window:000
+      - tou.delivery.price:000
+      - tou.period.schedule:000
+      - tou.season:000
+      versionless_types: []
+  tou.delivery.price:
+    '000':
+      enums:
+      - tou.period:000
+      formats:
+      - positive.float
+      types: []
+      versionless_types: []
+  tou.period.schedule:
+    '000':
+      enums:
+      - day.of.week:000
+      - tou.period:000
+      formats:
+      - hh.mm
+      types:
+      - gw.tou.window:000
+      versionless_types: []
+  tou.season:
+    '000':
+      enums: []
+      formats:
+      - month.day
       types: []
       versionless_types: []
 versionless_types: {}

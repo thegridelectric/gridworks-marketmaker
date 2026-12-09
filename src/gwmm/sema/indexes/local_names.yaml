@@ -1,8 +1,18 @@
 enums:
+  day.of.week: day.of.week
+  electric.utility: electric.utility
+  holiday.observance: holiday.observance
   log.level: log.level
   market.price.unit: market.price.unit
   price.component.name: price.component.name
+  tou.period: tou.period
 types:
   glitch: glitch
+  gregorian.holiday: gregorian.holiday
+  gw.tou.window: tou.window
   latest.price: latest.price
   price.component: price.component
+  residential.tou.tariff: residential.tou.tariff
+  tou.delivery.price: tou.delivery.price
+  tou.period.schedule: tou.period.schedule
+  tou.season: tou.season
